@@ -1,0 +1,62 @@
+/* コードブロック（<pre>）をボタンの基準点にする */
+pre {
+  position: relative;
+}
+
+/* コピーボタン本体 */
+.copy-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  white-space: nowrap;
+
+  /* VSCode テーマ変数を使用 */
+  background-color: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+  border-color: var(--vscode-button-border, transparent);
+
+  /* デフォルトは非表示（ホバー時にフェードイン） */
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+
+  /* テキスト選択を無効化 */
+  user-select: none;
+}
+
+/* <pre> にホバーしたときにボタンを表示 */
+pre:hover .copy-button {
+  opacity: 1;
+}
+
+/* ボタン自体にホバーしたとき */
+.copy-button:hover {
+  background-color: var(--vscode-button-hoverBackground, #1177bb);
+  opacity: 1;
+}
+
+/* ボタンフォーカス時（キーボード操作対応） */
+.copy-button:focus {
+  outline: 2px solid var(--vscode-focusBorder, #007fd4);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* コピー成功時 */
+.copy-button.copied {
+  background-color: var(--vscode-testing-iconPassed, #4caf50);
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* コピー失敗時 */
+.copy-button.failed {
+  background-color: var(--vscode-testing-iconFailed, #f44336);
+  color: #ffffff;
+  opacity: 1;
+}

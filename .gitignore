@@ -1,0 +1,23 @@
+# 依存パッケージ
+node_modules/
+
+# TypeScript コンパイル出力
+out/
+
+# ソースマップ
+**/*.js.map
+
+# VSCode 拡張パッケージ
+*.vsix
+
+# VSCode テスト用
+.vscode-test/
+
+# OS 生成ファイル
+.DS_Store
+Thumbs.db
+
+# ログ
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
